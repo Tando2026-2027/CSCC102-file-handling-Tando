@@ -1,0 +1,66 @@
+def lowest_highest(a, b, c):
+    return min(a, b, c), max(a, b, c)
+
+
+def average(a, b, c):
+    return (a + b + c) / 3
+
+
+def letter_grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    else:
+        return "F"
+
+
+def add_bonus(score, bonus=2.0):
+    return score + bonus
+
+
+def get_grade(prompt):
+    while True:
+        try:
+            grade = float(input(prompt))
+            if 70 <= grade <= 100:
+                return grade
+            print("Grade must be 70-100")
+        except ValueError:
+            print("Enter numbers only")
+
+
+def main():
+    while True:
+        a = get_grade("Enter Grade1: ")
+        b = get_grade("Entere Grade2: ")
+        c = get_grade("Entere Grade3: ")
+
+        avg = average(a, b, c)
+        print(f"Average : {avg:.2f}")
+        print(f"Grade : {letter_grade(avg)}")
+
+        curved = add_bonus(avg)
+        print(f"Curved : {curved:.2f} ({letter_grade(curved)})")
+
+        extra = add_bonus(avg, bonus=10)
+        print(f"Bonus 10 : {extra:.2f} ({letter_grade(extra)})")
+
+        low, high = lowest_highest(a, b, c)
+        print(f"Range : {low} to {high}")
+
+        again = input("Continue? (y/n): ").lower()
+        if again == "y":
+            print("hello, please enter again!")
+        elif again == "n":
+            print("thank you, goodbye")
+            break
+        else:
+            print("Invalid input, stopping")
+            break
+
+
+if __name__ == "__main__":
+    main()
